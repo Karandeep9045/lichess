@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const lichessService = require('../services/lichessService');
 
-// GET /api/tournaments - Get current tournaments
 router.get('/', async (req, res) => {
   try {
     const result = await lichessService.getCurrentTournaments();
@@ -27,7 +26,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/tournaments/:tournamentId - Get specific tournament details
 router.get('/:tournamentId', async (req, res) => {
   try {
     const { tournamentId } = req.params;
@@ -59,7 +57,6 @@ router.get('/:tournamentId', async (req, res) => {
   }
 });
 
-// GET /api/tournaments/:tournamentId/results - Get tournament results
 router.get('/:tournamentId/results', async (req, res) => {
   try {
     const { tournamentId } = req.params;

@@ -13,7 +13,6 @@ const Profile = () => {
   const [error, setError] = useState('');
   const [searchSuggestions, setSearchSuggestions] = useState([]);
 
-  // Load profile if username is in URL
   useEffect(() => {
     if (urlUsername) {
       setUsername(urlUsername);
@@ -33,18 +32,15 @@ const Profile = () => {
     setGames([]);
 
     try {
-      // Get user profile
       const profileResponse = await apiService.getUserProfile(searchUsername);
       
       if (profileResponse.success) {
         setProfile(profileResponse.profile);
         
-        // Update URL without page reload
         if (searchUsername !== urlUsername) {
           navigate(`/profile/${searchUsername}`, { replace: true });
         }
 
-        // Get user's recent games
         try {
           const gamesResponse = await apiService.getUserGames(searchUsername, 5);
           if (gamesResponse.success) {
@@ -69,7 +65,6 @@ const Profile = () => {
     const value = e.target.value;
     setUsername(value);
 
-    // Search for suggestions if username has at least 3 characters
     if (value.length >= 3) {
       try {
         const response = await apiService.searchUsers(value);

@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const lichessService = require('../services/lichessService');
 
-// GET /api/profile/:username - Get user profile
 router.get('/:username', async (req, res) => {
   try {
     const { username } = req.params;
@@ -34,7 +33,6 @@ router.get('/:username', async (req, res) => {
   }
 });
 
-// GET /api/profile/:username/games - Get user's recent games
 router.get('/:username/games', async (req, res) => {
   try {
     const { username } = req.params;
@@ -67,7 +65,6 @@ router.get('/:username/games', async (req, res) => {
   }
 });
 
-// GET /api/profile/search/:query - Search for users
 router.get('/search/:query', async (req, res) => {
   try {
     const { query } = req.params;

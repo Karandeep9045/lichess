@@ -13,7 +13,6 @@ class LichessService {
     });
   }
 
-  // Get user profile information
   async getUserProfile(username) {
     try {
       const response = await this.axiosInstance.get(`/user/${username}`);
@@ -40,7 +39,6 @@ class LichessService {
     }
   }
 
-  // Get user's recent games
   async getUserGames(username, max = 10) {
     try {
       const response = await this.axiosInstance.get(`/games/user/${username}`, {
@@ -63,7 +61,6 @@ class LichessService {
     }
   }
 
-  // Get leaderboards
   async getLeaderboard(perfType = 'blitz', nb = 200) {
     try {
       const response = await this.axiosInstance.get(`/leaderboard/${perfType}`, {
@@ -83,7 +80,6 @@ class LichessService {
     }
   }
 
-  // Get top 10 players
   async getTop10() {
     try {
       const response = await this.axiosInstance.get('/player/top/10/bullet');
@@ -101,7 +97,6 @@ class LichessService {
     }
   }
 
-  // Get current tournaments
   async getCurrentTournaments() {
     try {
       const response = await this.axiosInstance.get('/tournament');
@@ -119,7 +114,6 @@ class LichessService {
     }
   }
 
-  // Get tournament details
   async getTournamentDetails(tournamentId) {
     try {
       const response = await this.axiosInstance.get(`/tournament/${tournamentId}`);
@@ -146,7 +140,6 @@ class LichessService {
     }
   }
 
-  // Get tournament results/standings
   async getTournamentResults(tournamentId, nb = 100) {
     try {
       const response = await this.axiosInstance.get(`/tournament/${tournamentId}/results`, {
@@ -166,7 +159,6 @@ class LichessService {
     }
   }
 
-  // Search users
   async searchUsers(query) {
     try {
       const response = await this.axiosInstance.get('/player/autocomplete', {

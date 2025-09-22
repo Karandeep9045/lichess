@@ -12,7 +12,6 @@ const api = axios.create({
   },
 });
 
-// Request interceptor
 api.interceptors.request.use(
   (config) => {
     console.log(`Making ${config.method?.toUpperCase()} request to ${config.url}`);
@@ -23,7 +22,6 @@ api.interceptors.request.use(
   }
 );
 
-// Response interceptor
 api.interceptors.response.use(
   (response) => {
     return response;
@@ -35,7 +33,6 @@ api.interceptors.response.use(
 );
 
 export const apiService = {
-  // Profile endpoints
   getUserProfile: async (username) => {
     const response = await api.get(`/profile/${username}`);
     return response.data;
@@ -51,7 +48,6 @@ export const apiService = {
     return response.data;
   },
 
-  // Leaderboard endpoints
   getLeaderboard: async (perfType = 'blitz', nb = 100) => {
     const response = await api.get(`/leaderboards/${perfType}?nb=${nb}`);
     return response.data;
@@ -62,7 +58,6 @@ export const apiService = {
     return response.data;
   },
 
-  // Tournament endpoints
   getCurrentTournaments: async () => {
     const response = await api.get('/tournaments');
     return response.data;
@@ -78,7 +73,6 @@ export const apiService = {
     return response.data;
   },
 
-  // Health check
   healthCheck: async () => {
     const response = await api.get('/health');
     return response.data;

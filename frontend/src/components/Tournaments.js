@@ -7,7 +7,7 @@ const Tournaments = () => {
   const [tournamentResults, setTournamentResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [viewMode, setViewMode] = useState('list'); // 'list', 'details', 'results'
+  const [viewMode, setViewMode] = useState('list');
 
   useEffect(() => {
     fetchTournaments();

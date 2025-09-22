@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const lichessService = require('../services/lichessService');
 
-// GET /api/leaderboards - Get default leaderboard (blitz)
 router.get('/', async (req, res) => {
   try {
     const { perfType = 'blitz', nb = 100 } = req.query;
@@ -30,13 +29,11 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/leaderboards/:perfType - Get specific leaderboard
 router.get('/:perfType', async (req, res) => {
   try {
     const { perfType } = req.params;
     const { nb = 100 } = req.query;
     
-    // Valid performance types
     const validPerfTypes = [
       'bullet', 'blitz', 'rapid', 'classical', 'ultraBullet',
       'chess960', 'crazyhouse', 'antichess', 'atomic', 'horde',
@@ -73,7 +70,6 @@ router.get('/:perfType', async (req, res) => {
   }
 });
 
-// GET /api/leaderboards/top/10 - Get top 10 players
 router.get('/top/10', async (req, res) => {
   try {
     const result = await lichessService.getTop10();
